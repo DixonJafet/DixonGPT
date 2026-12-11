@@ -7,7 +7,7 @@ import { Message, Response } from '../models/message.model';
   providedIn: 'root'
 })
 export class ChatService {
-  private apiUrl = 'https://dixongptrestapi.duckdns.org/generate'; // API endpoint
+  private apiUrl = 'https://chathubdixon-api-ueziest2ivag6.azurewebsites.net/api/v1/chat'; // API endpoint
 
   private messagesSubject = new BehaviorSubject<Message[]>([
     {
@@ -86,9 +86,10 @@ export class ChatService {
 
     // The body for the POST request
     const requestBody = {
-      prompt: `${chatContext} Please provide one brief and concise response. Question: ${userMessageContent} .  Answer:`, // Adjust the key if the API expects something other than 'prompt'
-      max_tokens: 128,
-      temperature: 0.3
+      question: `Context: ${chatContext}, Question: ${userMessageContent}.`
+      //prompt: `${chatContext} Please provide one brief and concise response. Question: ${userMessageContent} .  Answer:`, // Adjust the key if the API expects something other than 'prompt'
+      //max_tokens: 128,
+      //temperature: 0.3
     };
 
     // Make the POST request
