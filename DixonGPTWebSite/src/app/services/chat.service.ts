@@ -97,7 +97,8 @@ export class ChatService {
       next: (apiResponse) => {
         const aiMessage: Message = {
           id: this.generateId(),
-          content: apiResponse.response, // Use the 'response' property from the API payload
+          //content: apiResponse.response, // Use the 'response' property from the API payload
+          content: apiResponse.answer,
           sender: 'ai',
           timestamp: new Date()
         };

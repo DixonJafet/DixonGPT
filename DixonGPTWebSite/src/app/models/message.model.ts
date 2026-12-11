@@ -8,4 +8,5 @@ export interface Message {
 
 export interface Response {
   response: string;
+  answer: string;
 }
