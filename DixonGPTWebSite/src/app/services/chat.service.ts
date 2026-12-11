@@ -62,9 +62,16 @@ export class ChatService {
   }
 
   private getAiResponse(userMessageContent: string): void {
+    const storedChatContext = typeof sessionStorage !== 'undefined'
+      ? sessionStorage.getItem('ChatContext')?.trim()
+      : null;
+    const chatContext = storedChatContext && storedChatContext.toUpperCase() !== 'NONE'
+      ? `ChatContext: ${storedChatContext}\n\n`
+      : '';
+
     // The body for the POST request
     const requestBody = {
-      prompt: `Please provide one brief and concise response. Question: ${userMessageContent} .  Answer:`, // Adjust the key if the API expects something other than 'prompt'
+      prompt: `${chatContext}Please provide one brief and concise response. Question: ${userMessageContent} .  Answer:`, // Adjust the key if the API expects something other than 'prompt'
       max_tokens: 128,
       temperature: 0.3
     };
