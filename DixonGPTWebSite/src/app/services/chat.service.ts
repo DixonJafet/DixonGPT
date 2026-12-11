@@ -28,6 +28,10 @@ export class ChatService {
   private initializeEmbeddedProjectContext(): void {
     if (typeof window === 'undefined' || typeof sessionStorage === 'undefined') return;
 
+    if (sessionStorage.getItem('ChatContext') === null) {
+      sessionStorage.setItem('ChatContext', 'DixonJafet/ChatHubDixon');
+    }
+
     const params = new URLSearchParams(window.location.search);
     if (params.get('embed') !== '1') return;
 
