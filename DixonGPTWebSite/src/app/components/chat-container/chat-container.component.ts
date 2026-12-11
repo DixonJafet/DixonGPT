@@ -22,9 +22,9 @@ import { ChatInputComponent } from '../chat-input/chat-input.component';
             </svg>
           </div>
           <div class="header-text">
-            <h1>DixonGPT AI</h1>
-            <p>Mini LLM based on Llama Model</p>
-            <p>Project could be put on hold due to the cost of AWS.</p>
+            <h1>ChatHubDixonGPT</h1>
+            <p> Portfolio Assistant </p>
+            <p>LLM & RAG implementation </p>
           </div>
         </div>
       </div>
