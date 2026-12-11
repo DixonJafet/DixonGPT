@@ -12,7 +12,7 @@ export class ChatService {
   private messagesSubject = new BehaviorSubject<Message[]>([
     {
       id: '1',
-      content: 'Hello! I\'m your AI assistant. How can I help you today?',
+      content: 'Hello! I\'m your AI Portfolio Assistant. How can I help you today?',
       sender: 'ai',
       timestamp: new Date()
     }
@@ -21,7 +21,22 @@ export class ChatService {
   public messages$ = this.messagesSubject.asObservable();
 
   // Inject HttpClient in the constructor
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {
+    this.initializeEmbeddedProjectContext();
+  }
+
+  private initializeEmbeddedProjectContext(): void {
+    if (typeof window === 'undefined' || typeof sessionStorage === 'undefined') return;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('embed') !== '1') return;
+
+    const projectName = params.get('project')?.trim();
+    sessionStorage.setItem(
+      'ChatContext',
+      projectName ? `GitHub project: ${projectName}` : 'NONE'
+    );
+  }
 
   private generateId(): string {
     return Date.now().toString() + Math.random().toString(36).substr(2, 9);

@@ -23,7 +23,6 @@ import { ChatInputComponent } from '../chat-input/chat-input.component';
           </div>
           <div class="header-text">
             <h1>ChatHubDixonGPT</h1>
-            <p> Portfolio Assistant </p>
             <p>LLM & RAG implementation </p>
           </div>
         </div>
